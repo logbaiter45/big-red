@@ -129,7 +129,6 @@ On GitHub, open `data.json` and click the pencil icon to edit. Find the sport (`
   - Example: 7:00 PM CT on Jan 20 is `"2027-01-21T01:00:00.000Z"`.
   - Use `"time": null` for Time TBA.
 - **Update the record:** change `"record": "10-1"`.
-- **Exact ticket link (optional):** each upcoming game's 🎟 Tickets button runs a SeatGeek search for that matchup. To point it at one exact page instead, add `"tickets": "https://seatgeek.com/..."` to the game.
 - **Never change a game's `"id"`**, even when the date changes. Picks are attached to it.
 - **When you're done**, set that sport's `"updated"` to the current time, for example `"2027-01-21T04:00:00.000Z"`. Otherwise the page warns that the data is old.
 - Click **Commit changes**. The site republishes in about a minute.

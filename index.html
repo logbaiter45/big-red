@@ -116,12 +116,6 @@ ul.games { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .pick input[aria-invalid="true"] { border-color: var(--scarlet); }
 .btn { min-height: 40px; border: 0; border-radius: 8px; background: var(--scarlet); color: #fff; font: inherit; font-weight: 700; padding: 0 14px; cursor: pointer; }
 .btn.ghost { background: transparent; color: var(--scarlet-ink); border: 1px solid var(--line); }
-.tix {
-  margin-left: auto; display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 0 12px;
-  border: 1px solid var(--line); border-radius: 8px; color: var(--scarlet-ink); font-weight: 700; font-size: 14px; text-decoration: none; white-space: nowrap;
-}
-.tix:hover { border-color: var(--scarlet); }
-.series-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 4px; }
 .msg { font-size: 13px; margin-top: 4px; min-height: 0; }
 .msg.err { color: var(--scarlet-ink); font-weight: 700; }
 .msg.ok { color: var(--good); font-weight: 700; }
@@ -325,18 +319,6 @@ const matchup = g => esc((g.ha ? g.ha + ' ' : '') + g.opp);
 function extras(g) {
   return [g.site, g.note, g.tv && 'TV: ' + g.tv].filter(Boolean).map(esc).join(' · ');
 }
-// Tickets: an exact link from data.json ("tickets": "https://...") if one is set,
-// otherwise a SeatGeek search, which goes straight to the event when there is one match.
-const SEATGEEK_TEAM = {
-  football: 'Nebraska Cornhuskers Football', mens: "Nebraska Cornhuskers Men's Basketball",
-  womens: "Nebraska Cornhuskers Women's Basketball", volleyball: 'Nebraska Cornhuskers Volleyball',
-  baseball: 'Nebraska Cornhuskers Baseball', softball: 'Nebraska Cornhuskers Softball',
-};
-function ticketsLink(g, key) {
-  const url = /^https:\/\//.test(g.tickets || '') ? g.tickets
-    : 'https://seatgeek.com/search?search=' + encodeURIComponent(`${SEATGEEK_TEAM[key] || 'Nebraska Cornhuskers'} ${g.opp}`);
-  return `<a class="tix" href="${esc(url)}" target="_blank" rel="noopener" aria-label="Tickets for ${matchup(g)} on SeatGeek (opens a new tab)">🎟 Tickets</a>`;
-}
 function route() {
   const r = location.hash.replace(/^#\/?/, '');
   return CONFIG.sports.some(s => s.route === r) ? r : '';
@@ -439,7 +421,7 @@ function renderSport(key) {
   const up = upcoming.map(g => {
     let body;
     if (isSeries(g)) {
-      body = `<div class="series-row"><span class="meta">Multi-day series — no predictions</span>${ticketsLink(g, key)}</div>`;
+      body = `<div class="meta">Multi-day series — no predictions</div>`;
     } else {
       const p = picks[g.id] && picks[g.id].pick;
       body = `<form class="pick" data-kind="pick" data-id="${esc(g.id)}" novalidate>
@@ -447,7 +429,6 @@ function renderSport(key) {
           <span aria-hidden="true">–</span>
           <input id="t-${esc(g.id)}" name="them" inputmode="numeric" autocomplete="off" value="${p ? p.them : ''}" aria-label="${esc(g.opp)} predicted ${units}"><label for="t-${esc(g.id)}">OPP</label>
           <button class="btn" type="submit">${p ? 'Update' : 'Save'}</button>
-          ${ticketsLink(g, key)}
         </form>
         <div class="msg${p ? ' ok' : ''}" role="status">${p ? `Your pick: NU ${p.us}–${p.them}. Locks at ${g.time ? 'game time' : 'start of game day'}.` : ''}</div>`;
     }
