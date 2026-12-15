@@ -184,7 +184,7 @@
           "date": "2026-12-31",
           "time": "2026-12-31T17:00:00.000Z",
           "ha": "vs",
-          "site": "Raymond James Stadium",
+          "site": "Tampa",
           "note": "ReliaQuest Bowl",
           "opp": "Florida",
           "tv": "ESPN",
@@ -1372,7 +1372,7 @@
         },
         {
           "id": "mbb27-indiana-1",
-          "date": "2027-02-05",
+          "date": "2027-02-06",
           "time": null,
           "ha": "vs",
           "opp": "Indiana",

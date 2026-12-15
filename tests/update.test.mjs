@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { runUpdate, mergeGames, validateIncoming, ADAPTERS } from '../scripts/update.mjs';
+import { runUpdate, mergeGames, validateIncoming, ADAPTERS, tvJoin } from '../scripts/update.mjs';
 import { buildSeed } from '../scripts/seed.mjs';
 import { centralToUtc } from '../scripts/tz.mjs';
 
@@ -159,7 +159,7 @@ test('CFBD adapter: games, TV, record', async () => {
       { id: 1, startDate: '2026-09-05T23:30:00.000Z', startTimeTBD: false, completed: true, neutralSite: false, homeTeam: 'Nebraska', homePoints: 49, awayTeam: 'Ohio', awayPoints: 21, venue: 'Memorial Stadium' },
       { id: 2, startDate: '2026-12-31T17:00:00.000Z', startTimeTBD: false, completed: false, neutralSite: true, homeTeam: 'Florida', awayTeam: 'Nebraska', venue: 'Raymond James Stadium', notes: 'ReliaQuest Bowl' },
     ],
-    '/games/media': [{ id: 2, outlet: 'ESPN', mediaType: 'tv' }],
+    '/games/media': [{ id: 2, outlet: 'ESPN', mediaType: 'tv' }, { id: 2, outlet: 'Espn', mediaType: 'tv' }, { id: 2, outlet: 'ERADM', mediaType: 'radio' }],
     '/records': [{ team: 'Nebraska', conference: 'Big Ten', total: { wins: 7, losses: 5, ties: 0 }, conferenceGames: { wins: 4, losses: 5, ties: 0 } }],
   });
   const got = await ADAPTERS.cfbd({ cfg: { team: 'Nebraska' }, env, fetchJson, now: NOW });
@@ -190,4 +190,28 @@ test('CBBD adapter: status, TBA, overtime, postponed, cancelled, TV', async () =
   assert.equal(got.games[1].tv, 'FOX');
   assert.equal(got.games[2].note, 'Postponed');
   assert.equal(got.record, undefined); // /records missing -> record left as it was
+});
+
+test('TBA games keep their calendar date (no shift to the day before)', async () => {
+  const fetchJson = fakeFetch({ '/games': [{ id: 20, startDate: '2027-02-06T00:00:00.000Z', startTimeTbd: true, status: 'scheduled', neutralSite: false, homeTeam: 'Nebraska', awayTeam: 'Indiana' }] });
+  const got = await ADAPTERS.cbbd({ cfg: { team: 'Nebraska' }, env, fetchJson, now: NOW });
+  assert.equal(got.games[0].date, '2027-02-06');
+  assert.equal(got.games[0].time, null);
+});
+
+test('TV names: spellings merged, duplicates dropped', () => {
+  assert.equal(tvJoin(['FOX', 'Fox']), 'FOX');
+  assert.equal(tvJoin(['BTN', 'b1g+', 'Peacock', 'peacock']), 'BTN/b1g+/Peacock');
+  assert.equal(tvJoin([]), undefined);
+});
+
+test('a place name we already had is not replaced by a stadium name', () => {
+  const old = [{ id: 'fb26-florida-1', date: '2026-12-31', time: '2026-12-31T17:00:00.000Z', ha: 'vs', opp: 'Florida', site: 'Tampa' },
+               { id: 'mbb27-butler-1', date: '2026-11-22', time: null, ha: '', opp: 'Butler', site: 'Neutral site', result: { wl: 'W', us: 76, them: 74 } }];
+  const { games } = mergeGames(old, [
+    { srcId: 'cfbd:2', date: '2026-12-31', time: '2026-12-31T17:00:00.000Z', opp: 'Florida', site: 'Raymond James Stadium' },
+    { srcId: 'cbbd:7', date: '2026-11-22', time: '2026-11-22T17:00:00.000Z', opp: 'Butler', site: 'Chicago' },
+  ], 'x');
+  assert.equal(games.find(g => g.opp === 'Florida').site, 'Tampa');
+  assert.equal(games.find(g => g.opp === 'Butler').site, 'Chicago');
 });

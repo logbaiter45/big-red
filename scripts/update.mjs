@@ -53,13 +53,26 @@ function baseGame({ id, prefix, startDate, tbd, home, away, team, neutral, venue
   const isHome = home === team;
   const g = {
     srcId: `${prefix}:${id}`,
-    date: centralDate(startDate),
+    // A "time TBA" game is stored as midnight UTC; converting that to Central would move it to the day before.
+    date: tbd ? String(startDate).slice(0, 10) : centralDate(startDate),
     time: tbd ? null : new Date(startDate).toISOString(),
     opp: isHome ? away : home,
   };
   if (!neutral) g.ha = isHome ? 'vs' : 'at';
   else if (venue) g.site = venue;
   return { g, isHome };
+}
+// TV: merge spellings ("Fox" = "FOX"), drop duplicates.
+const TV_CAPS = new Set(['FOX', 'FS1', 'FS2', 'BTN', 'CBS', 'CBSSN', 'NBC', 'ABC', 'ESPN', 'ESPN2', 'ESPNU', 'ESPNEWS', 'SECN', 'ACCN', 'TNT', 'TBS', 'TRUTV', 'CW']);
+export function tvJoin(names) {
+  const out = [];
+  for (const raw of names) {
+    const n = String(raw || '').trim();
+    if (!n) continue;
+    const name = TV_CAPS.has(n.toUpperCase()) ? n.toUpperCase() : n;
+    if (!out.some(x => x.toLowerCase() === name.toLowerCase())) out.push(name);
+  }
+  return out.length ? out.join('/') : undefined;
 }
 function resultFrom(isHome, homePts, awayPts, extra = {}) {
   if (!Number.isInteger(homePts) || !Number.isInteger(awayPts)) return undefined;
@@ -85,12 +98,14 @@ export const ADAPTERS = {
 
     const tv = {};
     for (const m of Array.isArray(media) ? media : []) {
-      if (m && m.id != null && m.outlet) (tv[m.id] ||= []).includes(m.outlet) || tv[m.id].push(m.outlet);
+      if (!m || m.id == null || !m.outlet) continue;
+      if (m.mediaType && !['tv', 'web'].includes(String(m.mediaType).toLowerCase())) continue; // skip radio, mobile, etc.
+      (tv[m.id] ||= []).push(m.outlet);
     }
     const out = games.map(x => {
       const { g, isHome } = baseGame({ id: x.id, prefix: 'cfbd', startDate: x.startDate, tbd: x.startTimeTBD, home: x.homeTeam, away: x.awayTeam, team: cfg.team, neutral: x.neutralSite, venue: x.venue });
       if (x.notes) g.note = x.notes;
-      if (tv[x.id]) g.tv = tv[x.id].join('/');
+      if (tv[x.id]) g.tv = tvJoin(tv[x.id]);
       if (x.completed) g.result = resultFrom(isHome, x.homePoints, x.awayPoints);
       return g;
     });
@@ -123,7 +138,7 @@ export const ADAPTERS = {
     const tv = {};
     for (const m of Array.isArray(media) ? media : []) {
       const names = (m && Array.isArray(m.broadcasts) ? m.broadcasts : []).map(b => b && b.broadcastName).filter(Boolean);
-      if (m && m.gameId != null && names.length) tv[m.gameId] = [...new Set(names)].join('/');
+      if (m && m.gameId != null && names.length) tv[m.gameId] = tvJoin(names);
     }
     const out = [];
     for (const x of games) {
@@ -211,6 +226,7 @@ export function mergeGames(oldGames, newGames, prefix) {
     if (o) {
       const g = { ...o };
       for (const [k, v] of Object.entries(fields)) if (v !== undefined && k !== 'opp') g[k] = v;
+      if (o.site && o.site !== 'Neutral site') g.site = o.site; // keep a place name we already had
       if (n.time === null) g.time = null;
       if (!n.result && o.result) g.result = o.result; // never lose a known result
       if (srcId) g.src = srcId;

@@ -36,7 +36,8 @@ jobs:
         if: github.event_name != 'push'
         env:
           CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
-        run: node scripts/update.mjs
+        # A manual "Run workflow" click always fetches fresh data
+        run: node scripts/update.mjs ${{ github.event_name == 'workflow_dispatch' && '--force' || '' }}
 
       - name: Save changes
         id: commit
