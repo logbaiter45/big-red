@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "timezone": "America/Chicago",
-  "generated": "2026-12-15T02:02:14.535Z",
+  "generated": "2026-12-15T14:20:15.484Z",
   "sports": {
     "football": {
       "name": "Football",
       "short": "Football",
       "units": "points",
       "record": "7-5 (4-5 Big Ten)",
-      "updated": "2026-12-15T02:02:14.535Z",
+      "updated": "2026-12-15T14:20:15.484Z",
       "source": "CollegeFootballData.com",
       "games": [
         {
@@ -1101,7 +1101,7 @@
       "units": "points",
       "record": "10-1 (1-1 Big Ten)",
       "AP rank": "#21",
-      "updated": "2026-12-15T02:02:14.535Z",
+      "updated": "2026-12-15T14:20:15.484Z",
       "source": "CollegeBasketballData.com",
       "games": [
         {
