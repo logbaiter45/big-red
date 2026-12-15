@@ -215,3 +215,25 @@ test('a place name we already had is not replaced by a stadium name', () => {
   assert.equal(games.find(g => g.opp === 'Florida').site, 'Tampa');
   assert.equal(games.find(g => g.opp === 'Butler').site, 'Chicago');
 });
+
+/* ---------- The real data.json must be valid before GitHub publishes it ---------- */
+test('data.json is valid (blocks publishing a broken hand edit)', () => {
+  let d;
+  try { d = JSON.parse(readFileSync(new URL('../data.json', import.meta.url), 'utf8')); }
+  catch (e) { assert.fail(`data.json is not valid JSON — look for a missing comma or bracket. ${e.message}`); }
+  const expected = ['football', 'mens', 'womens', 'volleyball', 'baseball', 'softball'];
+  for (const key of expected) {
+    const s = d.sports && d.sports[key];
+    assert.ok(s, `sport "${key}" is missing from data.json`);
+    assert.ok(Array.isArray(s.games) && s.games.length > 0, `"${key}" has no games`);
+    assert.ok(typeof s.record === 'string' && s.record.trim(), `"${key}" has no record`);
+    for (const g of s.games) {
+      assert.ok(typeof g.id === 'string' && g.id, `a ${key} game has no id`);
+      assert.match(g.date, /^\d{4}-\d{2}-\d{2}$/, `${g.id} has a bad date`);
+      assert.ok(typeof g.opp === 'string' && g.opp.trim(), `${g.id} has no opponent`);
+      if (g.time != null) assert.ok(!isNaN(Date.parse(g.time)), `${g.id} has a bad time`);
+    }
+  }
+  const ids = expected.flatMap(k => d.sports[k].games.map(g => g.id));
+  assert.equal(new Set(ids).size, ids.length, 'two games share the same id');
+});
