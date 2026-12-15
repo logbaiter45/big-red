@@ -1,169 +1,194 @@
 {
   "schema": 1,
   "timezone": "America/Chicago",
-  "generated": "2026-12-14T06:00:00.000Z",
+  "generated": "2026-12-15T01:11:29.980Z",
   "sports": {
     "football": {
       "name": "Football",
       "short": "Football",
       "units": "points",
       "record": "7-5 (4-5 Big Ten)",
-      "updated": "2026-12-14T06:00:00.000Z",
-      "source": "seed",
+      "updated": "2026-12-15T01:11:29.980Z",
+      "source": "CollegeFootballData.com",
       "games": [
         {
           "id": "fb26-ohio-1",
           "date": "2026-09-05",
-          "time": null,
+          "time": "2026-09-05T16:00:00.000Z",
           "ha": "vs",
           "opp": "Ohio",
           "result": {
             "wl": "W",
             "us": 49,
             "them": 21
-          }
+          },
+          "tv": "FS1",
+          "src": "cfbd:401858430"
         },
         {
           "id": "fb26-bowling-green-1",
           "date": "2026-09-12",
-          "time": null,
+          "time": "2026-09-12T23:00:00.000Z",
           "ha": "vs",
           "opp": "Bowling Green",
           "result": {
             "wl": "W",
             "us": 56,
             "them": 7
-          }
+          },
+          "tv": "FS1",
+          "src": "cfbd:401858441"
         },
         {
           "id": "fb26-north-dakota-1",
           "date": "2026-09-19",
-          "time": null,
+          "time": "2026-09-19T23:15:00.000Z",
           "ha": "vs",
           "opp": "North Dakota",
           "result": {
             "wl": "W",
             "us": 34,
             "them": 7
-          }
+          },
+          "tv": "BTN",
+          "src": "cfbd:401858452"
         },
         {
           "id": "fb26-michigan-state-1",
           "date": "2026-09-26",
-          "time": null,
+          "time": "2026-09-26T21:00:00.000Z",
           "ha": "at",
           "opp": "Michigan State",
           "result": {
             "wl": "W",
             "us": 31,
             "them": 13
-          }
+          },
+          "tv": "BTN",
+          "src": "cfbd:401858464"
         },
         {
           "id": "fb26-maryland-1",
           "date": "2026-10-03",
-          "time": null,
+          "time": "2026-10-03T20:00:00.000Z",
           "ha": "vs",
           "opp": "Maryland",
           "result": {
             "wl": "W",
             "us": 48,
             "them": 23
-          }
+          },
+          "tv": "FS1",
+          "src": "cfbd:401858475"
         },
         {
           "id": "fb26-indiana-1",
           "date": "2026-10-10",
-          "time": null,
+          "time": "2026-10-10T16:00:00.000Z",
           "ha": "vs",
           "opp": "Indiana",
           "result": {
             "wl": "L",
             "us": 17,
             "them": 20
-          }
+          },
+          "tv": "FOX/Fox",
+          "src": "cfbd:401858481"
         },
         {
           "id": "fb26-oregon-1",
           "date": "2026-10-17",
-          "time": null,
+          "time": "2026-10-18T03:00:00.000Z",
           "ha": "at",
           "opp": "Oregon",
           "result": {
             "wl": "L",
             "us": 14,
             "them": 17
-          }
+          },
+          "tv": "Fox",
+          "src": "cfbd:401858492"
         },
         {
           "id": "fb26-washington-1",
           "date": "2026-10-31",
-          "time": null,
+          "time": "2026-11-01T00:00:00.000Z",
           "ha": "vs",
           "opp": "Washington",
           "result": {
             "wl": "L",
             "us": 10,
             "them": 17
-          }
+          },
+          "tv": "BTN",
+          "src": "cfbd:401858504"
         },
         {
           "id": "fb26-illinois-1",
           "date": "2026-11-06",
-          "time": null,
+          "time": "2026-11-07T01:00:00.000Z",
           "ha": "at",
           "opp": "Illinois",
           "result": {
             "wl": "L",
             "us": 13,
             "them": 24
-          }
+          },
+          "tv": "FOX/Fox",
+          "src": "cfbd:401858510"
         },
         {
           "id": "fb26-rutgers-1",
           "date": "2026-11-14",
-          "time": null,
+          "time": "2026-11-14T17:30:00.000Z",
           "ha": "at",
           "opp": "Rutgers",
           "result": {
             "wl": "W",
             "us": 31,
             "them": 0
-          }
+          },
+          "tv": "BTN",
+          "src": "cfbd:401858525"
         },
         {
           "id": "fb26-ohio-state-1",
           "date": "2026-11-21",
-          "time": null,
+          "time": "2026-11-21T17:00:00.000Z",
           "ha": "vs",
           "opp": "Ohio State",
           "result": {
             "wl": "W",
             "us": 31,
             "them": 28
-          }
+          },
+          "tv": "Fox/ERADM",
+          "src": "cfbd:401858531"
         },
         {
           "id": "fb26-iowa-1",
           "date": "2026-11-27",
-          "time": null,
+          "time": "2026-11-27T17:08:00.000Z",
           "ha": "at",
           "opp": "Iowa",
           "result": {
             "wl": "L",
             "us": 7,
             "them": 31
-          }
+          },
+          "tv": "CBS",
+          "src": "cfbd:401858536"
         },
         {
           "id": "fb26-florida-1",
           "date": "2026-12-31",
           "time": "2026-12-31T17:00:00.000Z",
           "ha": "vs",
-          "site": "Tampa",
+          "site": "Raymond James Stadium",
           "note": "ReliaQuest Bowl",
           "opp": "Florida",
-          "tv": "ESPN"
+          "tv": "ESPN",
+          "src": "cfbd:401874429"
         }
       ]
     },
@@ -1075,145 +1100,167 @@
       "short": "Men's BB",
       "units": "points",
       "record": "10-1",
-      "updated": "2026-12-14T06:00:00.000Z",
-      "source": "seed",
+      "updated": "2026-12-15T01:11:29.980Z",
+      "source": "CollegeBasketballData.com",
       "games": [
         {
           "id": "mbb27-le-moyne-1",
           "date": "2026-11-02",
-          "time": null,
+          "time": "2026-11-03T00:30:00.000Z",
           "ha": "vs",
           "opp": "Le Moyne",
           "result": {
             "wl": "W",
             "us": 106,
             "them": 64
-          }
+          },
+          "tv": "B1G+",
+          "src": "cbbd:374540"
         },
         {
           "id": "mbb27-providence-1",
           "date": "2026-11-07",
-          "time": null,
+          "time": "2026-11-08T00:00:00.000Z",
           "ha": "",
-          "site": "Neutral site",
+          "site": "Uncasville",
           "opp": "Providence",
           "result": {
             "wl": "W",
             "us": 67,
             "them": 58
-          }
+          },
+          "tv": "FS1",
+          "src": "cbbd:372719"
         },
         {
           "id": "mbb27-lindenwood-1",
           "date": "2026-11-11",
-          "time": null,
+          "time": "2026-11-12T02:00:00.000Z",
           "ha": "vs",
           "opp": "Lindenwood",
           "result": {
             "wl": "W",
             "us": 94,
             "them": 60
-          }
+          },
+          "tv": "FS1",
+          "src": "cbbd:374856"
         },
         {
           "id": "mbb27-boise-state-1",
           "date": "2026-11-15",
-          "time": null,
+          "time": "2026-11-15T18:00:00.000Z",
           "ha": "",
-          "site": "Neutral site",
+          "site": "Sioux Falls",
           "opp": "Boise State",
           "result": {
             "wl": "W",
             "us": 102,
             "them": 75
-          }
+          },
+          "tv": "BTN",
+          "src": "cbbd:375003"
         },
         {
           "id": "mbb27-south-dakota-1",
           "date": "2026-11-18",
-          "time": null,
+          "time": "2026-11-19T01:30:00.000Z",
           "ha": "vs",
           "opp": "South Dakota",
           "result": {
             "wl": "W",
             "us": 73,
             "them": 47
-          }
+          },
+          "tv": "BTN",
+          "src": "cbbd:375088"
         },
         {
           "id": "mbb27-butler-1",
           "date": "2026-11-22",
-          "time": null,
+          "time": "2026-11-22T17:00:00.000Z",
           "ha": "",
-          "site": "Neutral site",
+          "site": "Chicago",
           "opp": "Butler",
           "result": {
             "wl": "W",
             "us": 76,
             "them": 74
-          }
+          },
+          "tv": "FS1",
+          "src": "cbbd:372901"
         },
         {
           "id": "mbb27-southern-1",
           "date": "2026-11-25",
-          "time": null,
+          "time": "2026-11-25T22:00:00.000Z",
           "ha": "vs",
           "opp": "Southern",
           "result": {
             "wl": "W",
             "us": 101,
             "them": 72
-          }
+          },
+          "tv": "BTN",
+          "src": "cbbd:375311"
         },
         {
           "id": "mbb27-ohio-state-1",
           "date": "2026-12-02",
-          "time": null,
+          "time": "2026-12-03T01:30:00.000Z",
           "ha": "vs",
           "opp": "Ohio State",
           "result": {
             "wl": "L",
             "us": 75,
             "them": 85
-          }
+          },
+          "tv": "BTN",
+          "src": "cbbd:375520"
         },
         {
           "id": "mbb27-creighton-1",
           "date": "2026-12-05",
-          "time": null,
+          "time": "2026-12-05T18:00:00.000Z",
           "ha": "at",
           "opp": "Creighton",
           "result": {
             "wl": "W",
             "us": 78,
             "them": 73
-          }
+          },
+          "tv": "TNT",
+          "src": "cbbd:373065"
         },
         {
           "id": "mbb27-penn-state-1",
           "date": "2026-12-08",
-          "time": null,
+          "time": "2026-12-09T01:09:00.000Z",
           "ha": "at",
           "opp": "Penn State",
           "result": {
             "wl": "W",
             "us": 98,
             "them": 69
-          }
+          },
+          "tv": "BTN",
+          "src": "cbbd:375712"
         },
         {
           "id": "mbb27-missouri-1",
           "date": "2026-12-12",
-          "time": null,
+          "time": "2026-12-13T00:00:00.000Z",
           "ha": "",
-          "site": "Neutral site",
+          "site": "Kansas City",
           "opp": "Missouri",
           "result": {
             "wl": "W",
             "us": 83,
             "them": 75,
             "ot": true
-          }
+          },
+          "tv": "ESPNU",
+          "src": "cbbd:375809"
         },
         {
           "id": "mbb27-mount-st-marys-1",
@@ -1221,7 +1268,8 @@
           "time": "2026-12-18T00:00:00.000Z",
           "ha": "vs",
           "opp": "Mount St. Mary's",
-          "tv": "BTN"
+          "tv": "BTN",
+          "src": "cbbd:375957"
         },
         {
           "id": "mbb27-fdu-1",
@@ -1229,7 +1277,8 @@
           "time": "2026-12-20T21:00:00.000Z",
           "ha": "vs",
           "opp": "FDU",
-          "tv": "BTN"
+          "tv": "BTN",
+          "src": "cbbd:376055"
         },
         {
           "id": "mbb27-new-haven-1",
@@ -1237,7 +1286,8 @@
           "time": "2026-12-30T19:00:00.000Z",
           "ha": "vs",
           "opp": "New Haven",
-          "tv": "BTN"
+          "tv": "BTN",
+          "src": "cbbd:376239"
         },
         {
           "id": "mbb27-michigan-state-1",
@@ -1245,7 +1295,8 @@
           "time": "2027-01-02T20:45:00.000Z",
           "ha": "vs",
           "opp": "Michigan State",
-          "tv": "CBS"
+          "tv": "CBS",
+          "src": "cbbd:376319"
         },
         {
           "id": "mbb27-michigan-1",
@@ -1253,7 +1304,8 @@
           "time": "2027-01-06T00:00:00.000Z",
           "ha": "vs",
           "opp": "Michigan",
-          "tv": "Peacock"
+          "tv": "Peacock",
+          "src": "cbbd:376420"
         },
         {
           "id": "mbb27-oregon-1",
@@ -1261,7 +1313,8 @@
           "time": "2027-01-10T23:30:00.000Z",
           "ha": "at",
           "opp": "Oregon",
-          "tv": "BTN"
+          "tv": "BTN",
+          "src": "cbbd:376561"
         },
         {
           "id": "mbb27-washington-1",
@@ -1269,7 +1322,8 @@
           "time": "2027-01-14T04:00:00.000Z",
           "ha": "at",
           "opp": "Washington",
-          "tv": "BTN"
+          "tv": "BTN",
+          "src": "cbbd:376622"
         },
         {
           "id": "mbb27-iowa-1",
@@ -1277,7 +1331,8 @@
           "time": "2027-01-17T01:00:00.000Z",
           "ha": "vs",
           "opp": "Iowa",
-          "tv": "FOX/FS1"
+          "tv": "FOX/FS1",
+          "src": "cbbd:376682"
         },
         {
           "id": "mbb27-illinois-1",
@@ -1285,7 +1340,8 @@
           "time": "2027-01-20T02:00:00.000Z",
           "ha": "at",
           "opp": "Illinois",
-          "tv": "Peacock"
+          "tv": "Peacock",
+          "src": "cbbd:376778"
         },
         {
           "id": "mbb27-ucla-1",
@@ -1293,7 +1349,8 @@
           "time": "2027-01-23T02:00:00.000Z",
           "ha": "vs",
           "opp": "UCLA",
-          "tv": "FS1"
+          "tv": "FS1",
+          "src": "cbbd:376833"
         },
         {
           "id": "mbb27-purdue-1",
@@ -1301,7 +1358,8 @@
           "time": "2027-01-26T23:00:00.000Z",
           "ha": "at",
           "opp": "Purdue",
-          "tv": "Peacock"
+          "tv": "Peacock",
+          "src": "cbbd:376942"
         },
         {
           "id": "mbb27-iowa-2",
@@ -1309,15 +1367,17 @@
           "time": "2027-01-30T22:00:00.000Z",
           "ha": "at",
           "opp": "Iowa",
-          "tv": "Peacock"
+          "tv": "Peacock",
+          "src": "cbbd:377046"
         },
         {
           "id": "mbb27-indiana-1",
-          "date": "2027-02-06",
+          "date": "2027-02-05",
           "time": null,
           "ha": "vs",
           "opp": "Indiana",
-          "tv": "FOX"
+          "tv": "Fox",
+          "src": "cbbd:377210"
         },
         {
           "id": "mbb27-maryland-1",
@@ -1325,7 +1385,8 @@
           "time": "2027-02-09T23:30:00.000Z",
           "ha": "at",
           "opp": "Maryland",
-          "tv": "FS1"
+          "tv": "FS1",
+          "src": "cbbd:377293"
         },
         {
           "id": "mbb27-penn-state-2",
@@ -1333,7 +1394,8 @@
           "time": "2027-02-13T02:30:00.000Z",
           "ha": "vs",
           "opp": "Penn State",
-          "tv": "FS1"
+          "tv": "FS1",
+          "src": "cbbd:377354"
         },
         {
           "id": "mbb27-rutgers-1",
@@ -1341,7 +1403,8 @@
           "time": "2027-02-17T00:00:00.000Z",
           "ha": "vs",
           "opp": "Rutgers",
-          "tv": "BTN"
+          "tv": "BTN",
+          "src": "cbbd:377469"
         },
         {
           "id": "mbb27-michigan-state-2",
@@ -1349,7 +1412,8 @@
           "time": "2027-02-21T01:00:00.000Z",
           "ha": "at",
           "opp": "Michigan State",
-          "tv": "FOX"
+          "tv": "Fox",
+          "src": "cbbd:377554"
         },
         {
           "id": "mbb27-usc-1",
@@ -1357,7 +1421,8 @@
           "time": "2027-02-24T02:00:00.000Z",
           "ha": "vs",
           "opp": "USC",
-          "tv": "Peacock"
+          "tv": "Peacock",
+          "src": "cbbd:377635"
         },
         {
           "id": "mbb27-northwestern-1",
@@ -1365,7 +1430,8 @@
           "time": "2027-02-27T20:00:00.000Z",
           "ha": "at",
           "opp": "Northwestern",
-          "tv": "FOX"
+          "tv": "Fox",
+          "src": "cbbd:377733"
         },
         {
           "id": "mbb27-wisconsin-1",
@@ -1373,7 +1439,8 @@
           "time": "2027-03-04T01:30:00.000Z",
           "ha": "at",
           "opp": "Wisconsin",
-          "tv": "BTN/FOX"
+          "tv": "BTN",
+          "src": "cbbd:377834"
         },
         {
           "id": "mbb27-minnesota-1",
@@ -1381,7 +1448,8 @@
           "time": "2027-03-08T00:00:00.000Z",
           "ha": "vs",
           "opp": "Minnesota",
-          "tv": "FS1"
+          "tv": "FS1",
+          "src": "cbbd:377897"
         }
       ]
     }
