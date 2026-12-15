@@ -154,7 +154,15 @@ export const ADAPTERS = {
       out.push(g);
     }
     const r = Array.isArray(records) ? records.find(x => x && x.team === cfg.team) : null;
-    const record = r && r.total && Number.isInteger(r.total.wins) ? `${r.total.wins}-${r.total.losses}` : undefined;
+    let record;
+    if (r && r.total && Number.isInteger(r.total.wins)) {
+      record = `${r.total.wins}-${r.total.losses}`;
+      // Add the conference record, e.g. "10-1 (1-1 Big Ten)", the same way football does
+      const c = r.conferenceGames;
+      if (c && Number.isInteger(c.wins) && Number.isInteger(c.losses) && r.conference) {
+        record += ` (${c.wins}-${c.losses} ${r.conference})`;
+      }
+    }
     return { games: out, record, source: 'CollegeBasketballData.com' };
   },
 };

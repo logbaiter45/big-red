@@ -237,3 +237,21 @@ test('data.json is valid (blocks publishing a broken hand edit)', () => {
   const ids = expected.flatMap(k => d.sports[k].games.map(g => g.id));
   assert.equal(new Set(ids).size, ids.length, 'two games share the same id');
 });
+
+test("CBBD adapter: record includes the Big Ten record", async () => {
+  const fetchJson = fakeFetch({
+    '/games': [{ id: 30, startDate: '2026-12-18T00:00:00.000Z', startTimeTbd: false, status: 'scheduled', neutralSite: false, homeTeam: 'Nebraska', awayTeam: "Mount St. Mary's" }],
+    '/records': [{ team: 'Nebraska', conference: 'Big Ten', total: { games: 11, wins: 10, losses: 1, unresolved: 0 }, conferenceGames: { games: 2, wins: 1, losses: 1, unresolved: 0 } }],
+  });
+  const got = await ADAPTERS.cbbd({ cfg: { team: 'Nebraska' }, env, fetchJson, now: NOW });
+  assert.equal(got.record, '10-1 (1-1 Big Ten)');
+});
+
+test('CBBD adapter: no conference data means overall record only', async () => {
+  const fetchJson = fakeFetch({
+    '/games': [{ id: 31, startDate: '2026-12-18T00:00:00.000Z', startTimeTbd: false, status: 'scheduled', neutralSite: false, homeTeam: 'Nebraska', awayTeam: 'FDU' }],
+    '/records': [{ team: 'Nebraska', total: { wins: 10, losses: 1 } }],
+  });
+  const got = await ADAPTERS.cbbd({ cfg: { team: 'Nebraska' }, env, fetchJson, now: NOW });
+  assert.equal(got.record, '10-1');
+});
