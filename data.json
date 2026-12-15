@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "timezone": "America/Chicago",
-  "generated": "2026-12-15T01:11:29.980Z",
+  "generated": "2026-12-15T02:02:14.535Z",
   "sports": {
     "football": {
       "name": "Football",
       "short": "Football",
       "units": "points",
       "record": "7-5 (4-5 Big Ten)",
-      "updated": "2026-12-15T01:11:29.980Z",
+      "updated": "2026-12-15T02:02:14.535Z",
       "source": "CollegeFootballData.com",
       "games": [
         {
@@ -92,7 +92,7 @@
             "us": 17,
             "them": 20
           },
-          "tv": "FOX/Fox",
+          "tv": "FOX",
           "src": "cfbd:401858481"
         },
         {
@@ -106,7 +106,7 @@
             "us": 14,
             "them": 17
           },
-          "tv": "Fox",
+          "tv": "FOX",
           "src": "cfbd:401858492"
         },
         {
@@ -134,7 +134,7 @@
             "us": 13,
             "them": 24
           },
-          "tv": "FOX/Fox",
+          "tv": "FOX",
           "src": "cfbd:401858510"
         },
         {
@@ -162,7 +162,7 @@
             "us": 31,
             "them": 28
           },
-          "tv": "Fox/ERADM",
+          "tv": "FOX",
           "src": "cfbd:401858531"
         },
         {
@@ -1101,7 +1101,7 @@
       "units": "points",
       "record": "10-1 (1-1 Big Ten)",
       "AP rank": "#21",
-      "updated": "2026-12-15T01:11:29.980Z",
+      "updated": "2026-12-15T02:02:14.535Z",
       "source": "CollegeBasketballData.com",
       "games": [
         {
@@ -1377,7 +1377,7 @@
           "time": null,
           "ha": "vs",
           "opp": "Indiana",
-          "tv": "Fox",
+          "tv": "FOX",
           "src": "cbbd:377210"
         },
         {
@@ -1413,7 +1413,7 @@
           "time": "2027-02-21T01:00:00.000Z",
           "ha": "at",
           "opp": "Michigan State",
-          "tv": "Fox",
+          "tv": "FOX",
           "src": "cbbd:377554"
         },
         {
@@ -1431,7 +1431,7 @@
           "time": "2027-02-27T20:00:00.000Z",
           "ha": "at",
           "opp": "Northwestern",
-          "tv": "Fox",
+          "tv": "FOX",
           "src": "cbbd:377733"
         },
         {
