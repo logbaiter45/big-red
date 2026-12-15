@@ -488,60 +488,6 @@
       "updated": "2026-12-14T06:00:00.000Z",
       "source": "seed",
       "games": [
-        {
-          "id": "vb26-fdu-1",
-          "date": "2026-12-03",
-          "time": null,
-          "note": "NCAA R1",
-          "ha": "vs",
-          "opp": "FDU",
-          "result": {
-            "wl": "W",
-            "us": 3,
-            "them": 0
-          }
-        },
-        {
-          "id": "vb26-miami-1",
-          "date": "2026-12-04",
-          "time": null,
-          "note": "NCAA R2",
-          "ha": "vs",
-          "opp": "Miami",
-          "result": {
-            "wl": "W",
-            "us": 3,
-            "them": 0
-          }
-        },
-        {
-          "id": "vb26-texas-1",
-          "date": "2026-12-11",
-          "time": null,
-          "note": "Regional semi",
-          "ha": "vs",
-          "opp": "Texas",
-          "result": {
-            "wl": "W",
-            "us": null,
-            "them": null
-          }
-        },
-        {
-          "id": "vb26-penn-state-1",
-          "date": "2026-12-13",
-          "time": null,
-          "note": "Regional final",
-          "ha": "vs",
-          "opp": "Penn State",
-          "result": {
-            "wl": "L",
-            "us": 2,
-            "them": 3
-          }
-        }
-      ]
-    },
     "baseball": {
       "name": "Baseball",
       "short": "Baseball",
@@ -1099,7 +1045,8 @@
       "name": "Men's Basketball",
       "short": "Men's BB",
       "units": "points",
-      "record": "10-1",
+      "record": "10-1 (1-1 Big Ten)",
+      "AP rank": "#21"
       "updated": "2026-12-15T01:11:29.980Z",
       "source": "CollegeBasketballData.com",
       "games": [
