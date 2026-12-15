@@ -1,0 +1,8 @@
+data.json.tmp
+_site/
+.env
+node_modules/
+
+# Personal files for working with Claude, not part of the site
+CLAUDE.md
+.claude/

@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Big Red — Husker fan scoreboard</title>
+<meta name="description" content="Unofficial Nebraska Husker fan site: next game countdowns, schedules and score predictions.">
+<meta name="theme-color" content="#c4001a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23c4001a'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial' font-weight='900' font-size='30' fill='%23f6efe1' text-anchor='middle'%3EBR%3C/text%3E%3C/svg%3E">
+<style>
+:root {
+  --scarlet: #c4001a;
+  --scarlet-ink: #a30016;
+  --bg: #f6efe1;
+  --card: #fffaf0;
+  --ink: #1e1714;
+  --muted: #6b5f57;
+  --line: #e3d6bf;
+  --board: #17110f;
+  --board-ink: #f6efe1;
+  --board-dim: #b9aa96;
+  --good: #1d7a3a;
+  --warn-bg: #fff1c2;
+  --warn-ink: #6a4a00;
+  --shadow: 0 1px 2px rgba(30,23,20,.08), 0 2px 8px rgba(30,23,20,.06);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --scarlet-ink: #ff5a6e; --bg: #120e0d; --card: #1d1715; --ink: #f3ead8; --muted: #b3a593;
+    --line: #342a26; --board: #0b0807; --good: #5fcf86; --warn-bg: #3d3010; --warn-ink: #ffd770;
+    --shadow: none; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --scarlet-ink: #ff5a6e; --bg: #120e0d; --card: #1d1715; --ink: #f3ead8; --muted: #b3a593;
+  --line: #342a26; --board: #0b0807; --good: #5fcf86; --warn-bg: #3d3010; --warn-ink: #ffd770;
+  --shadow: none; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  overflow-wrap: anywhere;
+}
+.wrap { max-width: 640px; margin: 0 auto; padding: 0 12px; }
+a { color: inherit; }
+.mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Roboto Mono", monospace; font-variant-numeric: tabular-nums; }
+
+/* Top bar + sticky sport nav */
+.top { background: var(--scarlet); color: #fff; }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 10px; padding-bottom: 10px; }
+.brand { text-decoration: none; display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.brand b { font: 900 24px/1 "Arial Black", Impact, system-ui, sans-serif; letter-spacing: .04em; }
+.brand small { font-size: 12px; opacity: .9; }
+.theme-btn {
+  flex: none; border: 1px solid rgba(255,255,255,.6); background: transparent; color: #fff; border-radius: 999px;
+  padding: 6px 12px; font: inherit; font-size: 14px; cursor: pointer; min-height: 36px;
+}
+nav.sports { position: sticky; top: 0; z-index: 10; background: var(--board); box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+nav.sports ul { list-style: none; margin: 0 auto; padding: 6px 12px; max-width: 640px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+nav.sports a {
+  display: block; text-align: center; text-decoration: none; color: var(--board-dim); font-weight: 700; font-size: 14px;
+  padding: 8px 2px; border-radius: 6px; border: 1px solid transparent; white-space: nowrap;
+}
+nav.sports a:hover { color: var(--board-ink); border-color: #3b302b; }
+nav.sports a[aria-current="page"] { background: var(--scarlet); color: #fff; }
+@media (min-width: 560px) { nav.sports ul { grid-template-columns: repeat(6, 1fr); } }
+
+main { padding: 14px 0 24px; }
+h1 { font: 900 26px/1.1 "Arial Black", Impact, system-ui, sans-serif; margin: 4px 0 2px; letter-spacing: .01em; }
+h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin: 26px 0 8px; }
+.sub { color: var(--muted); margin: 0 0 12px; font-size: 15px; }
+.notice { border-radius: 8px; padding: 10px 12px; margin: 0 0 12px; font-size: 14px; background: var(--warn-bg); color: var(--warn-ink); }
+
+/* Scoreboard */
+.board { background: var(--board); color: var(--board-ink); border-radius: 12px; padding: 14px; border-top: 4px solid var(--scarlet); box-shadow: var(--shadow); }
+.board .label { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--board-dim); }
+.board .matchup { font: 900 24px/1.15 "Arial Black", Impact, system-ui, sans-serif; margin: 6px 0 4px; }
+.board .when { font-size: 15px; }
+.board .extra { font-size: 14px; color: var(--board-dim); margin-top: 2px; }
+.cd { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 12px; }
+.cd div { background: #000; border: 1px solid #3a2d28; border-radius: 8px; text-align: center; padding: 8px 0 6px; }
+.cd b { display: block; font-size: 30px; line-height: 1; color: #ff3b4f; text-shadow: 0 0 8px rgba(255,40,60,.45); }
+.cd span { display: block; font-size: 11px; letter-spacing: .14em; color: var(--board-dim); margin-top: 4px; }
+.cd-note { font-size: 13px; color: var(--board-dim); margin-top: 6px; }
+.over { font: 900 30px/1.1 "Arial Black", Impact, system-ui, sans-serif; color: #ff3b4f; margin: 6px 0; }
+
+/* Stats */
+.stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+@media (min-width: 480px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px; box-shadow: var(--shadow); min-width: 0; }
+.stat b { display: block; font-size: 22px; line-height: 1.1; }
+.stat span { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+
+/* Game lists */
+ul.games { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.game { display: grid; grid-template-columns: 52px 1fr; gap: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px; box-shadow: var(--shadow); }
+.date { text-align: center; background: var(--board); color: var(--board-ink); border-radius: 8px; padding: 6px 0; align-self: start; }
+.date .m { display: block; font-size: 11px; letter-spacing: .1em; color: #ff5a6e; font-weight: 700; }
+.date .d { display: block; font-size: 20px; font-weight: 800; line-height: 1.1; }
+.date .w { display: block; font-size: 10px; letter-spacing: .1em; color: var(--board-dim); }
+.date.range .d { font-size: 13px; line-height: 1.3; }
+.info { min-width: 0; }
+.opp { font-weight: 800; font-size: 17px; }
+.meta { color: var(--muted); font-size: 14px; }
+.tba { font-weight: 700; color: var(--scarlet-ink); }
+.pick { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
+.pick label { font-size: 13px; font-weight: 700; color: var(--muted); }
+.pick input {
+  width: 3.4em; min-height: 40px; font: inherit; font-size: 18px; text-align: center; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+}
+.pick input:focus { outline: 2px solid var(--scarlet); outline-offset: 1px; }
+.pick input[aria-invalid="true"] { border-color: var(--scarlet); }
+.btn { min-height: 40px; border: 0; border-radius: 8px; background: var(--scarlet); color: #fff; font: inherit; font-weight: 700; padding: 0 14px; cursor: pointer; }
+.btn.ghost { background: transparent; color: var(--scarlet-ink); border: 1px solid var(--line); }
+.tix {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 0 12px;
+  border: 1px solid var(--line); border-radius: 8px; color: var(--scarlet-ink); font-weight: 700; font-size: 14px; text-decoration: none; white-space: nowrap;
+}
+.tix:hover { border-color: var(--scarlet); }
+.series-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 4px; }
+.msg { font-size: 13px; margin-top: 4px; min-height: 0; }
+.msg.err { color: var(--scarlet-ink); font-weight: 700; }
+.msg.ok { color: var(--good); font-weight: 700; }
+.mine { font-size: 14px; margin-top: 6px; }
+.badge { display: inline-block; min-width: 1.8em; text-align: center; border-radius: 6px; padding: 0 6px; font-weight: 900; color: #fff; margin-right: 6px; }
+.badge.W { background: var(--good); }
+.badge.L { background: #5c514a; }
+.score { font-size: 18px; font-weight: 800; }
+.pts { font-weight: 800; color: var(--scarlet-ink); }
+.empty { color: var(--muted); background: var(--card); border: 1px dashed var(--line); border-radius: 10px; padding: 14px; }
+
+/* Home */
+.cards { display: grid; gap: 10px; }
+@media (min-width: 520px) { .cards { grid-template-columns: 1fr 1fr; } }
+.card { display: block; text-decoration: none; background: var(--board); color: var(--board-ink); border-radius: 12px; padding: 12px; border-left: 5px solid var(--scarlet); }
+.card:hover { outline: 2px solid var(--scarlet); }
+.card h3 { margin: 0; font: 900 18px/1.2 "Arial Black", Impact, system-ui, sans-serif; }
+.card .rec { color: var(--board-dim); font-size: 13px; }
+.card .nx { margin-top: 6px; font-size: 14px; }
+.card .mini { color: #ff3b4f; font-size: 18px; font-weight: 800; margin-top: 2px; }
+
+.updated { margin-top: 26px; font-size: 13px; color: var(--muted); }
+footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; padding: 14px 0 30px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><b>BIG RED</b><small>Husker fan scoreboard</small></a>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch light or dark mode">◐ Theme</button>
+  </div>
+</header>
+<nav class="sports" aria-label="Sports">
+  <ul id="nav"></ul>
+</nav>
+<main class="wrap" id="app" aria-live="polite">
+  <p class="sub">Loading schedule…</p>
+</main>
+<footer>
+  <div class="wrap">
+    Big Red is an unofficial fan site and is not affiliated with the University of Nebraska or Nebraska Athletics.
+    All times are Central (America/Chicago). Picks are saved only in this browser.
+  </div>
+</footer>
+
+<script>
+'use strict';
+/* =========================================================================
+   SETTINGS. Game data lives in data.json, which the update script refreshes.
+   ========================================================================= */
+const CONFIG = {
+  dataUrl: 'data.json',
+  timeZone: 'America/Chicago',
+  staleAfterHours: 24,
+  sports: [   // hash route -> data.json key, in nav order
+    { route: 'football',   label: 'Football' },
+    { route: 'mens',       label: "Men's" },
+    { route: 'womens',     label: "Women's" },
+    { route: 'volleyball', label: 'Volleyball' },
+    { route: 'baseball',   label: 'Baseball' },
+    { route: 'softball',   label: 'Softball' },
+  ],
+};
+const KEYS = { picks: 'bigred:picks:v1', data: 'bigred:data:v1', theme: 'bigred:theme' };
+
+/* ---------- Safe storage (private mode or blocked storage must not crash the page) ---------- */
+function loadJSON(key, fallback) {
+  try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; }
+}
+function saveJSON(key, value) {
+  try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { return false; }
+}
+
+/* ---------- Clock (?now=ISO lets you preview a future moment for testing) ---------- */
+const NOW_SHIFT = (() => {
+  const p = new URLSearchParams(location.search).get('now');
+  const t = p ? Date.parse(p) : NaN;
+  return Number.isFinite(t) ? t - Date.now() : 0;
+})();
+const now = () => Date.now() + NOW_SHIFT;
+
+/* ---------- Time zone helpers: everything displays in Central time ---------- */
+const fmtCache = {};
+function fmt(opts) {
+  const k = JSON.stringify(opts);
+  return fmtCache[k] || (fmtCache[k] = new Intl.DateTimeFormat('en-US', { timeZone: CONFIG.timeZone, ...opts }));
+}
+function tzOffset(ms) {
+  const p = Object.fromEntries(fmt({ hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' })
+    .formatToParts(new Date(ms)).map(x => [x.type, x.value]));
+  return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute, +p.second) - Math.floor(ms / 1000) * 1000;
+}
+// Midnight Central at the start of a "YYYY-MM-DD" date, as a UTC timestamp
+function centralMidnight(date) {
+  const [y, m, d] = date.split('-').map(Number);
+  const guess = Date.UTC(y, m - 1, d);
+  let t = guess - tzOffset(guess);
+  return guess - tzOffset(t);
+}
+// A date-only value names a calendar day, so format it without shifting zones
+const dayParts = date => new Date(date + 'T12:00:00Z');
+const fmtDay = (date, opts) => new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', ...opts }).format(dayParts(date));
+
+function whenText(g) {
+  if (g.end) return `${fmtDay(g.date, { month: 'short', day: 'numeric' })} – ${fmtDay(g.end, { month: 'short', day: 'numeric' })} · Time TBA`;
+  if (!g.time) return `${fmtDay(g.date, { weekday: 'short', month: 'short', day: 'numeric' })}${g.result ? '' : ' · <span class="tba">Time TBA</span>'}`;
+  return `${fmt({ weekday: 'short', month: 'short', day: 'numeric' }).format(new Date(g.time))} · ${fmt({ hour: 'numeric', minute: '2-digit' }).format(new Date(g.time))} CT`;
+}
+function dateBlock(g) {
+  if (g.end) {
+    return `<div class="date range mono" aria-hidden="true"><span class="m">${fmtDay(g.date, { month: 'short' }).toUpperCase()}</span>`
+      + `<span class="d">${fmtDay(g.date, { day: 'numeric' })}–<br>${fmtDay(g.end, { day: 'numeric' })}</span></div>`;
+  }
+  const src = g.time ? (o => fmt(o).format(new Date(g.time))) : (o => fmtDay(g.date, o));
+  return `<div class="date mono" aria-hidden="true"><span class="m">${src({ month: 'short' }).toUpperCase()}</span>`
+    + `<span class="d">${src({ day: 'numeric' })}</span><span class="w">${src({ weekday: 'short' }).toUpperCase()}</span></div>`;
+}
+
+/* ---------- Game rules ---------- */
+// Picks lock at game time. With no time yet ("TBA"), they lock at the start of game day (Central).
+const lockAt = g => g.time ? Date.parse(g.time) : centralMidnight(g.date);
+const isSeries = g => !!g.end;
+const finished = g => !!g.result;
+function seriesOver(g) { return isSeries(g) && now() >= centralMidnight(g.end) + 86400000; }
+
+function parseScore(raw) {
+  const s = String(raw ?? '').trim();
+  if (s === '') return { error: 'Enter both scores.' };
+  if (s.startsWith('-')) return { error: 'Scores can’t be negative.' };
+  if (!/^\d+$/.test(s)) return { error: 'Scores must be whole numbers.' };
+  const n = Number(s);
+  if (n > 999) return { error: 'That score is too high.' };
+  return { value: n };
+}
+// Returns { us, them } or { error }
+function validatePair(rawUs, rawThem, units) {
+  const a = parseScore(rawUs), b = parseScore(rawThem);
+  if (a.error) return a;
+  if (b.error) return b;
+  if (a.value === b.value) return { error: 'No ties — someone has to win.' };
+  if (units === 'sets' && (Math.max(a.value, b.value) !== 3 || Math.min(a.value, b.value) > 2)) {
+    return { error: 'Volleyball is sets won: the winner has 3, the loser 0–2.' };
+  }
+  return { us: a.value, them: b.value };
+}
+// Correct winner = 10, plus (10 − combined score error), never below 0.
+function scorePick(pick, actual) {
+  const winner = (pick.us > pick.them) === (actual.us > actual.them) ? 10 : 0;
+  const error = Math.abs(pick.us - actual.us) + Math.abs(pick.them - actual.them);
+  return winner + Math.max(0, 10 - error);
+}
+
+/* ---------- State ---------- */
+let DATA = null;          // current data.json contents
+let DATA_TEXT = '';       // to detect real changes on refresh
+let DATA_NOTE = '';       // e.g. "offline" note
+let picks = loadJSON(KEYS.picks, {});
+let nextBoundary = Infinity;
+
+function actualFor(g) {
+  if (g.result && Number.isInteger(g.result.us) && Number.isInteger(g.result.them)) return { us: g.result.us, them: g.result.them, official: true };
+  const a = picks[g.id] && picks[g.id].actual;
+  return a ? { us: a.us, them: a.them, official: false } : null;
+}
+
+/* ---------- Data loading: on open and whenever the tab comes back ---------- */
+function looksValid(d) {
+  return d && typeof d === 'object' && d.sports && typeof d.sports === 'object'
+    && Object.values(d.sports).every(s => s && Array.isArray(s.games) && s.games.every(g => g && typeof g.id === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(g.date)));
+}
+let lastFetch = 0;
+async function loadData(force) {
+  if (!force && now() - lastFetch < 15000) return;
+  lastFetch = now();
+  const override = new URLSearchParams(location.search).get('data');
+  const url = (override && /^[\w./-]+\.json$/.test(override) && !override.includes('..') ? override : CONFIG.dataUrl) + '?t=' + Date.now();
+  try {
+    const res = await fetch(url, { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const text = await res.text();
+    const d = JSON.parse(text);
+    if (!looksValid(d)) throw new Error('bad data');
+    DATA_NOTE = '';
+    saveJSON(KEYS.data, d);
+    if (text !== DATA_TEXT) { DATA_TEXT = text; DATA = d; render(); }
+  } catch (e) {
+    if (!DATA) {
+      const cached = loadJSON(KEYS.data, null);
+      if (looksValid(cached)) { DATA = cached; DATA_NOTE = 'Couldn’t reach the server — showing the last schedule saved on this device.'; }
+    }
+    render();
+  }
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') loadData(false); });
+window.addEventListener('focus', () => loadData(false));
+
+/* ---------- Rendering ---------- */
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const matchup = g => esc((g.ha ? g.ha + ' ' : '') + g.opp);
+function extras(g) {
+  return [g.site, g.note, g.tv && 'TV: ' + g.tv].filter(Boolean).map(esc).join(' · ');
+}
+// Tickets: an exact link from data.json ("tickets": "https://...") if one is set,
+// otherwise a SeatGeek search, which goes straight to the event when there is one match.
+const SEATGEEK_TEAM = {
+  football: 'Nebraska Cornhuskers Football', mens: "Nebraska Cornhuskers Men's Basketball",
+  womens: "Nebraska Cornhuskers Women's Basketball", volleyball: 'Nebraska Cornhuskers Volleyball',
+  baseball: 'Nebraska Cornhuskers Baseball', softball: 'Nebraska Cornhuskers Softball',
+};
+function ticketsLink(g, key) {
+  const url = /^https:\/\//.test(g.tickets || '') ? g.tickets
+    : 'https://seatgeek.com/search?search=' + encodeURIComponent(`${SEATGEEK_TEAM[key] || 'Nebraska Cornhuskers'} ${g.opp}`);
+  return `<a class="tix" href="${esc(url)}" target="_blank" rel="noopener" aria-label="Tickets for ${matchup(g)} on SeatGeek (opens a new tab)">🎟 Tickets</a>`;
+}
+function route() {
+  const r = location.hash.replace(/^#\/?/, '');
+  return CONFIG.sports.some(s => s.route === r) ? r : '';
+}
+function renderNav(active) {
+  document.getElementById('nav').innerHTML = CONFIG.sports.map(s =>
+    `<li><a href="#${s.route}"${s.route === active ? ' aria-current="page"' : ''}>${esc(s.label)}</a></li>`).join('');
+}
+function nextGame(sport) {
+  const t = now();
+  return sport.games
+    .filter(g => !finished(g) && (isSeries(g) ? centralMidnight(g.date) > t : lockAt(g) > t))
+    .sort((a, b) => lockAt(a) - lockAt(b))[0] || null;
+}
+function countdownParts(ms) {
+  const s = Math.max(0, Math.floor(ms / 1000));
+  return { d: Math.floor(s / 86400), h: Math.floor(s / 3600) % 24, m: Math.floor(s / 60) % 60, s: s % 60 };
+}
+function ageText(ms) {
+  const h = Math.floor(ms / 3600000);
+  return h < 48 ? `${h} hours` : `${Math.floor(h / 24)} days`;
+}
+function updatedBlock(sport) {
+  const t = Date.parse(sport.updated);
+  if (!Number.isFinite(t)) return { top: '<p class="notice">⚠️ This schedule has no update time, so it may be out of date.</p>', bottom: '' };
+  const age = now() - t;
+  const stamp = fmt({ month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }).format(new Date(t)) + ' CT';
+  return {
+    top: age > CONFIG.staleAfterHours * 3600000
+      ? `<p class="notice" role="status">⚠️ This schedule was last updated ${ageText(age)} ago, so times or results may have changed.</p>` : '',
+    bottom: `<p class="updated">Last updated ${stamp}${sport.source && sport.source !== 'seed' ? ' · source: ' + esc(sport.source) : ''}</p>`,
+  };
+}
+
+function renderHome() {
+  const cards = CONFIG.sports.map(cfg => {
+    const sport = DATA.sports[cfg.route];
+    if (!sport) return `<a class="card" href="#${cfg.route}"><h3>${esc(cfg.label)}</h3><div class="nx">Schedule not added yet</div></a>`;
+    const g = nextGame(sport);
+    const nx = g
+      ? `<div class="nx">Next: <b>${matchup(g)}</b> · ${whenText(g)}</div><div class="mini mono" data-mini="${isSeries(g) ? centralMidnight(g.date) : lockAt(g)}"></div>`
+      : `<div class="nx">Season over</div>`;
+    return `<a class="card" href="#${cfg.route}"><h3>${esc(sport.name)}</h3><div class="rec">${esc(sport.record)}</div>${nx}</a>`;
+  }).join('');
+  return `<h1>Pick a sport</h1><p class="sub">Next game and countdown for every Husker team.</p><div class="cards">${cards}</div>`;
+}
+
+function renderSport(key) {
+  const sport = DATA.sports[key];
+  const label = CONFIG.sports.find(s => s.route === key).label;
+  if (!sport) return `<h1>${esc(label)}</h1><p class="empty">This schedule hasn’t been added yet.</p>`;
+  const units = sport.units || 'points';
+  const t = now();
+  const upd = updatedBlock(sport);
+  const games = sport.games.slice().sort((a, b) => lockAt(a) - lockAt(b));
+  const upcoming = games.filter(g => !finished(g) && (isSeries(g) ? !seriesOver(g) : lockAt(g) > t));
+  const awaiting = games.filter(g => !finished(g) && !isSeries(g) && lockAt(g) <= t);
+  const done = games.filter(g => finished(g) || seriesOver(g)).reverse();
+
+  // 1. Header: next game + live countdown, or season over
+  const nx = nextGame(sport);
+  let board;
+  if (nx) {
+    const target = isSeries(nx) ? centralMidnight(nx.date) : lockAt(nx);
+    const start = ({ football: 'kickoff', baseball: 'first pitch', softball: 'first pitch', volleyball: 'first serve' })[key] || 'tip-off';
+    const note = isSeries(nx) ? 'until the series starts' : nx.time ? 'until ' + start : 'until game day — time TBA';
+    board = `<section class="board" aria-label="Next game">
+      <div class="label">Next game</div>
+      <div class="matchup">${matchup(nx)}</div>
+      <div class="when">${whenText(nx)}</div>
+      ${extras(nx) ? `<div class="extra">${extras(nx)}</div>` : ''}
+      <div class="cd mono" data-cd="${target}" role="timer" aria-label="Countdown">
+        <div><b data-u="d">0</b><span>DAYS</span></div><div><b data-u="h">00</b><span>HRS</span></div>
+        <div><b data-u="m">00</b><span>MIN</span></div><div><b data-u="s">00</b><span>SEC</span></div>
+      </div>
+      <div class="cd-note">${note}</div>
+    </section>`;
+  } else {
+    board = `<section class="board" aria-label="Season status"><div class="label">${esc(sport.name)}</div>
+      <div class="over">Season over</div><div class="when">Final record: <b>${esc(sport.record)}</b></div></section>`;
+  }
+
+  // 2. Record + prediction stats
+  let made = 0, scored = 0, right = 0, points = 0;
+  for (const g of sport.games) {
+    const p = picks[g.id] && picks[g.id].pick;
+    if (!p) continue;
+    made++;
+    const a = actualFor(g);
+    if (a) { scored++; points += scorePick(p, a); if ((p.us > p.them) === (a.us > a.them)) right++; }
+  }
+  const stats = `<h2>Record &amp; my picks</h2><div class="stats">
+    <div class="stat"><b>${esc(sport.record)}</b><span>Record</span></div>
+    <div class="stat"><b class="mono">${made}</b><span>Picks made</span></div>
+    <div class="stat"><b class="mono">${right}-${scored - right}</b><span>My pick record</span></div>
+    <div class="stat"><b class="mono">${points}</b><span>Points${scored ? ' · ' + (points / scored).toFixed(1) + ' avg' : ''}</span></div>
+  </div>`;
+
+  // 3. Upcoming games with prediction inputs
+  const up = upcoming.map(g => {
+    let body;
+    if (isSeries(g)) {
+      body = `<div class="series-row"><span class="meta">Multi-day series — no predictions</span>${ticketsLink(g, key)}</div>`;
+    } else {
+      const p = picks[g.id] && picks[g.id].pick;
+      body = `<form class="pick" data-kind="pick" data-id="${esc(g.id)}" novalidate>
+          <label for="u-${esc(g.id)}">NU</label><input id="u-${esc(g.id)}" name="us" inputmode="numeric" autocomplete="off" value="${p ? p.us : ''}" aria-label="Nebraska predicted ${units}">
+          <span aria-hidden="true">–</span>
+          <input id="t-${esc(g.id)}" name="them" inputmode="numeric" autocomplete="off" value="${p ? p.them : ''}" aria-label="${esc(g.opp)} predicted ${units}"><label for="t-${esc(g.id)}">OPP</label>
+          <button class="btn" type="submit">${p ? 'Update' : 'Save'}</button>
+          ${ticketsLink(g, key)}
+        </form>
+        <div class="msg${p ? ' ok' : ''}" role="status">${p ? `Your pick: NU ${p.us}–${p.them}. Locks at ${g.time ? 'game time' : 'start of game day'}.` : ''}</div>`;
+    }
+    return `<li class="game">${dateBlock(g)}<div class="info"><div class="opp">${matchup(g)}</div>
+      <div class="meta">${whenText(g)}${extras(g) ? ' · ' + extras(g) : ''}</div>${body}</div></li>`;
+  }).join('');
+
+  // 4. Results (games waiting on a final score come first)
+  const wait = awaiting.map(g => {
+    const p = picks[g.id] && picks[g.id].pick;
+    const a = picks[g.id] && picks[g.id].actual;
+    return `<li class="game">${dateBlock(g)}<div class="info"><div class="opp">${matchup(g)}</div>
+      <div class="meta">${whenText(g)} · picks locked</div>
+      <div class="mine">${p ? `Your pick: NU ${p.us}–${p.them}` : 'No pick made'}${a && p ? ` · <span class="pts">${scorePick(p, a)} pts</span>` : ''}</div>
+      <form class="pick" data-kind="actual" data-id="${esc(g.id)}" novalidate>
+        <label for="au-${esc(g.id)}">Final NU</label><input id="au-${esc(g.id)}" name="us" inputmode="numeric" autocomplete="off" value="${a ? a.us : ''}" aria-label="Nebraska final ${units}">
+        <span aria-hidden="true">–</span>
+        <input id="at-${esc(g.id)}" name="them" inputmode="numeric" autocomplete="off" value="${a ? a.them : ''}" aria-label="${esc(g.opp)} final ${units}"><label for="at-${esc(g.id)}">OPP</label>
+        <button class="btn ghost" type="submit">${a ? 'Update final' : 'Save final'}</button>
+      </form><div class="msg" role="status"></div></div></li>`;
+  }).join('');
+  const res = done.map(g => {
+    let line;
+    if (g.result) {
+      const sc = Number.isInteger(g.result.us) ? ` <span class="score mono">${g.result.us}–${g.result.them}</span>${g.result.ot ? ' OT' : ''}` : '';
+      line = `<span class="badge ${g.result.wl === 'W' ? 'W' : 'L'}">${g.result.wl === 'W' ? 'W' : 'L'}</span>${sc}`;
+    } else {
+      line = `<span class="meta">Series finished — results not posted yet</span>`;
+    }
+    const p = picks[g.id] && picks[g.id].pick;
+    const a = actualFor(g);
+    const mine = p ? `<div class="mine">Your pick: NU ${p.us}–${p.them}${a ? ` · <span class="pts">${scorePick(p, a)} pts</span>` : ''}</div>` : '';
+    return `<li class="game">${dateBlock(g)}<div class="info"><div class="opp">${matchup(g)}</div>
+      <div class="meta">${whenText(g)}${extras(g) ? ' · ' + extras(g) : ''}</div><div>${line}</div>${mine}</div></li>`;
+  }).join('');
+
+  // When the next pick locks, redraw so it moves from "upcoming" to "awaiting final"
+  nextBoundary = Math.min(...upcoming.filter(g => !isSeries(g)).map(lockAt), ...upcoming.filter(isSeries).map(g => centralMidnight(g.end) + 86400000), Infinity);
+
+  return `${DATA_NOTE ? `<p class="notice">${esc(DATA_NOTE)}</p>` : ''}${upd.top}
+    <h1>${esc(sport.name)}</h1>
+    ${board}
+    ${stats}
+    <h2>Upcoming games</h2>
+    ${up ? `<ul class="games">${up}</ul>` : '<p class="empty">No upcoming games.</p>'}
+    <h2>Results</h2>
+    ${wait || res ? `<ul class="games">${wait}${res}</ul>` : '<p class="empty">No games played yet.</p>'}
+    ${upd.bottom}`;
+}
+
+function render() {
+  const key = route();
+  renderNav(key);
+  const app = document.getElementById('app');
+  if (!DATA) { app.innerHTML = '<p class="notice">Couldn’t load the schedule. Check your connection and reopen the page.</p>'; return; }
+  nextBoundary = Infinity;
+  app.innerHTML = key ? renderSport(key) : renderHome();
+  document.title = key && DATA.sports[key] ? `${DATA.sports[key].name} — Big Red` : 'Big Red — Husker fan scoreboard';
+  tick();
+}
+
+/* ---------- Countdown tick (updates numbers only, so typing isn't interrupted) ---------- */
+function tick() {
+  const t = now();
+  if (t >= nextBoundary) { render(); return; }
+  const cd = document.querySelector('[data-cd]');
+  if (cd) {
+    const p = countdownParts(+cd.dataset.cd - t);
+    for (const b of cd.querySelectorAll('b')) b.textContent = b.dataset.u === 'd' ? p.d : String(p[b.dataset.u]).padStart(2, '0');
+    cd.setAttribute('aria-label', `${p.d} days ${p.h} hours ${p.m} minutes ${p.s} seconds`);
+  }
+  for (const el of document.querySelectorAll('[data-mini]')) {
+    const p = countdownParts(+el.dataset.mini - t);
+    el.textContent = `${p.d}d ${p.h}h ${p.m}m ${p.s}s`;
+  }
+}
+setInterval(tick, 1000);
+
+/* ---------- Saving picks and final scores ---------- */
+document.getElementById('app').addEventListener('submit', e => {
+  const form = e.target.closest('form[data-id]');
+  if (!form) return;
+  e.preventDefault();
+  const key = route();
+  const sport = DATA && DATA.sports[key];
+  const g = sport && sport.games.find(x => x.id === form.dataset.id);
+  const msg = form.nextElementSibling;
+  if (!g) return;
+  const show = (text, ok) => { msg.textContent = text; msg.className = 'msg ' + (ok ? 'ok' : 'err'); };
+  const kind = form.dataset.kind;
+  if (kind === 'pick' && (isSeries(g) || now() >= lockAt(g))) { show('Predictions are locked — this game has started.', false); setTimeout(render, 1200); return; }
+  if (kind === 'actual' && (now() < lockAt(g) || g.result)) { show('You can enter the final score once the game starts.', false); return; }
+  const v = validatePair(form.us.value, form.them.value, sport.units);
+  form.us.setAttribute('aria-invalid', 'false'); form.them.setAttribute('aria-invalid', 'false');
+  if (v.error) {
+    show(v.error, false);
+    const bad = parseScore(form.us.value).error ? form.us : form.them;
+    bad.setAttribute('aria-invalid', 'true'); bad.focus();
+    return;
+  }
+  const entry = Object.assign({}, picks[g.id]);
+  if (kind === 'pick') entry.pick = { us: v.us, them: v.them, at: new Date().toISOString() };
+  else entry.actual = { us: v.us, them: v.them };
+  const next = Object.assign({}, picks, { [g.id]: entry });
+  if (!saveJSON(KEYS.picks, next)) { show('Couldn’t save — this browser is blocking storage (private mode?).', false); return; }
+  picks = next;
+  render(); // refresh stats and points
+  const again = document.querySelector(`form[data-kind="${kind}"][data-id="${CSS.escape(g.id)}"]`);
+  if (again) {
+    const m = again.nextElementSibling;
+    m.textContent = kind === 'pick' ? `Saved: NU ${v.us}–${v.them}. Locks at ${g.time ? 'game time' : 'start of game day'}.` : `Final saved: NU ${v.us}–${v.them}.`;
+    m.className = 'msg ok';
+  }
+});
+
+/* ---------- Theme ---------- */
+(function theme() {
+  const saved = loadJSON(KEYS.theme, null);
+  if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+  document.getElementById('themeBtn').addEventListener('click', () => {
+    const cur = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const nextTheme = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = nextTheme;
+    saveJSON(KEYS.theme, nextTheme);
+  });
+})();
+
+window.addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); });
+renderNav(route());
+loadData(true);
+</script>
+</body>
+</html>
