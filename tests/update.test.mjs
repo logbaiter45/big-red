@@ -221,7 +221,7 @@ test('data.json is valid (blocks publishing a broken hand edit)', () => {
   let d;
   try { d = JSON.parse(readFileSync(new URL('../data.json', import.meta.url), 'utf8')); }
   catch (e) { assert.fail(`data.json is not valid JSON — look for a missing comma or bracket. ${e.message}`); }
-  const expected = ['football', 'mens', 'womens', 'volleyball', 'baseball', 'softball'];
+  const expected = ['football', 'mens', 'womens', 'volleyball', 'baseball', 'softball', 'iwbaseball', 'niaccbaseball'];
   for (const key of expected) {
     const s = d.sports && d.sports[key];
     assert.ok(s, `sport "${key}" is missing from data.json`);
@@ -236,6 +236,28 @@ test('data.json is valid (blocks publishing a broken hand edit)', () => {
   }
   const ids = expected.flatMap(k => d.sports[k].games.map(g => g.id));
   assert.equal(new Set(ids).size, ids.length, 'two games share the same id');
+});
+
+test('page: three schools, every sport has a schedule, and addresses go to the right page', () => {
+  const d = JSON.parse(readFileSync(new URL('../data.json', import.meta.url), 'utf8'));
+  const list = html.match(/schools: (\[[\s\S]*?\n  \])/)[1];
+  const { CONFIG, place } = new Function(`const CONFIG = { schools: ${list} };\n${grab('place')}\nreturn { CONFIG, place };`)();
+  assert.deepEqual(CONFIG.schools.map(s => s.name), ['Nebraska', 'Iowa Western', 'NIACC']);
+  const routes = CONFIG.schools.flatMap(s => [s.route, ...s.sports.map(x => x.route)]);
+  assert.equal(new Set(routes).size, routes.length, 'two pages share an address');
+  const keys = CONFIG.schools.flatMap(s => s.sports.map(x => x.route));
+  assert.deepEqual(keys.slice().sort(), Object.keys(d.sports).sort());
+  assert.equal(place('#baseball').school.abbr, 'NU');         // old links still open Nebraska
+  assert.equal(place('#iwbaseball').school.abbr, 'IW');
+  assert.equal(place('#niaccbaseball').school.abbr, 'NIACC');
+  assert.equal(place('#niacc').sport, undefined);             // school page, no sport picked yet
+  assert.deepEqual(place('#nonsense'), {});                   // unknown address goes home
+});
+
+test('NIACC schedule: 56 games, matching the monthly totals on the school page', () => {
+  const games = JSON.parse(readFileSync(new URL('../data.json', import.meta.url), 'utf8')).sports.niaccbaseball.games;
+  const count = m => games.filter(g => g.id.startsWith('nib27-') && g.date.startsWith(`2027-${m}`)).length;
+  assert.deepEqual(['02', '03', '04', '05'].map(count), [11, 18, 19, 8]);
 });
 
 test("CBBD adapter: record includes the Big Ten record", async () => {

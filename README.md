@@ -1,7 +1,7 @@
-# Big Red — unofficial Husker fan scoreboard
+# Big Red — unofficial fan scoreboard
 
-Open a sport, see the next game and a live countdown, predict scores, and track your points.
-Unofficial fan site, not affiliated with the University of Nebraska. No official logos.
+Pick a school (Nebraska, Iowa Western or NIACC), open a sport, see the next game and a live countdown, predict scores, and track your points.
+Unofficial fan site, not affiliated with the University of Nebraska, Iowa Western Community College or North Iowa Area Community College. No official logos.
 
 ## What's in this folder
 
@@ -22,6 +22,8 @@ Unofficial fan site, not affiliated with the University of Nebraska. No official
 | Football | [CollegeFootballData.com](https://collegefootballdata.com) (free API key) | Automatically |
 | Men's basketball | [CollegeBasketballData.com](https://collegebasketballdata.com) (same key) | Automatically |
 | Women's basketball, volleyball, baseball, softball | No free source whose terms clearly allow automated use was found | By hand (see "Editing a schedule by hand") |
+| Iowa Western baseball | The school's published schedule on goreivers.com, loaded once in December 2026. We don't poll their site, because we couldn't confirm it allows that. | By hand |
+| NIACC baseball | Typed in from photos of the schedule page on niacctrojans.com (December 15, 2026). Their site refuses automated visits. | By hand |
 
 **API call budget.** The free key allows 1,000 calls a month, shared by football and basketball, and each check uses up to 3 calls per sport.
 
@@ -121,7 +123,7 @@ From now on GitHub refreshes the data every 30 minutes by itself. GitHub sometim
 
 ## Editing a schedule by hand
 
-On GitHub, open `data.json` and click the pencil icon to edit. Find the sport (`"womens"`, `"volleyball"`, `"baseball"`, `"softball"`).
+On GitHub, open `data.json` and click the pencil icon to edit. Find the sport (`"womens"`, `"volleyball"`, `"baseball"`, `"softball"`, `"iwbaseball"` for Iowa Western, `"niaccbaseball"` for NIACC).
 
 - **Add a result:** add a `"result"` to the game:
   `"result": { "wl": "W", "us": 81, "them": 54 }`
@@ -153,7 +155,7 @@ node --test tests/*.test.mjs
 ## Scoring
 
 - Correct winner: **10 points**.
-- Plus **10 minus the combined score error**, never below 0. The error is how far off your Nebraska score was, plus how far off your opponent score was.
+- Plus **10 minus the combined score error**, never below 0. The error is how far off your score for our team was, plus how far off your opponent score was.
 - Example: you predict 80-70 and the final is 78-71. That's 10 + (10 − 3) = **17 points**.
 - Volleyball scores are sets won (3-0, 3-1 or 3-2). Baseball and softball scores are runs.
 

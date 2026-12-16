@@ -22,6 +22,8 @@ export const SOURCES = {
   volleyball: { adapter: 'manual' },
   baseball:   { adapter: 'manual' },
   softball:   { adapter: 'manual' },
+  iwbaseball: { adapter: 'manual' },    // Iowa Western
+  niaccbaseball: { adapter: 'manual' }, // NIACC
 };
 const GAME_WINDOW = { beforeMs: 30 * 60e3, afterMs: 4 * 60 * 60e3 }; // poll every run from 30 min before to 4h after start
 const IDLE_HOURS = 48; // no game in the next 30 days
