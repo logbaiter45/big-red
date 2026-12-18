@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "timezone": "America/Chicago",
-  "generated": "2026-12-18T00:45:57.357Z",
+  "generated": "2026-12-18T01:48:00.896Z",
   "sports": {
     "football": {
       "name": "Football",
@@ -1099,9 +1099,9 @@
       "name": "Men's Basketball",
       "short": "Men's BB",
       "units": "points",
-      "record": "10-1 (1-1 Big Ten)",
+      "record": "11-1 (1-1 Big Ten)",
       "AP rank": "#21",
-      "updated": "2026-12-18T00:45:57.357Z",
+      "updated": "2026-12-18T01:48:00.896Z",
       "source": "CollegeBasketballData.com",
       "games": [
         {
@@ -1270,7 +1270,12 @@
           "ha": "vs",
           "opp": "Mount St. Mary's",
           "tv": "BTN",
-          "src": "cbbd:375957"
+          "src": "cbbd:375957",
+          "result": {
+            "wl": "W",
+            "us": 105,
+            "them": 47
+          }
         },
         {
           "id": "mbb27-fdu-1",
