@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "timezone": "America/Chicago",
-  "generated": "2026-12-18T01:48:00.896Z",
+  "generated": "2026-12-18T05:36:16.567Z",
   "sports": {
     "football": {
       "name": "Football",
       "short": "Football",
       "units": "points",
       "record": "7-5 (4-5 Big Ten)",
-      "updated": "2026-12-17T17:28:21.998Z",
+      "updated": "2026-12-18T05:36:16.567Z",
       "source": "CollegeFootballData.com",
       "games": [
         {
