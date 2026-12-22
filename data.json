@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "timezone": "America/Chicago",
-  "generated": "2026-12-22T08:52:35.205Z",
+  "generated": "2026-12-22T12:46:06.072Z",
   "sports": {
     "football": {
       "name": "Football",
@@ -1101,7 +1101,7 @@
       "units": "points",
       "record": "12-1 (1-1 Big Ten)",
       "AP rank": "#21",
-      "updated": "2026-12-22T00:04:23.428Z",
+      "updated": "2026-12-22T12:46:06.072Z",
       "source": "CollegeBasketballData.com",
       "games": [
         {
@@ -1315,7 +1315,7 @@
           "time": "2027-01-06T00:00:00.000Z",
           "ha": "vs",
           "opp": "Michigan",
-          "tv": "Peacock",
+          "tv": "NBCSN",
           "src": "cbbd:376420"
         },
         {
