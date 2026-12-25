@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "timezone": "America/Chicago",
-  "generated": "2026-12-25T11:34:49.005Z",
+  "generated": "2026-12-25T16:37:52.175Z",
   "sports": {
     "football": {
       "name": "Football",
@@ -1101,7 +1101,7 @@
       "units": "points",
       "record": "12-1 (1-1 Big Ten)",
       "AP rank": "#21",
-      "updated": "2026-12-25T03:44:19.573Z",
+      "updated": "2026-12-25T16:37:52.175Z",
       "source": "CollegeBasketballData.com",
       "games": [
         {
