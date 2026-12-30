@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "timezone": "America/Chicago",
-  "generated": "2026-12-30T20:37:19.678Z",
+  "generated": "2026-12-30T21:33:11.379Z",
   "sports": {
     "football": {
       "name": "Football",
@@ -1099,9 +1099,9 @@
       "name": "Men's Basketball",
       "short": "Men's BB",
       "units": "points",
-      "record": "12-1 (1-1 Big Ten)",
+      "record": "13-1 (1-1 Big Ten)",
       "AP rank": "#21",
-      "updated": "2026-12-30T20:37:19.678Z",
+      "updated": "2026-12-30T21:33:11.379Z",
       "source": "CollegeBasketballData.com",
       "games": [
         {
@@ -1298,7 +1298,12 @@
           "ha": "vs",
           "opp": "New Haven",
           "tv": "BTN",
-          "src": "cbbd:376239"
+          "src": "cbbd:376239",
+          "result": {
+            "wl": "W",
+            "us": 93,
+            "them": 53
+          }
         },
         {
           "id": "mbb27-michigan-state-1",
